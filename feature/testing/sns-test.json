@@ -1,0 +1,34 @@
+{
+  "name" : "sns-test",
+  "jobMode" : "SCRIPT",
+  "description" : "",
+  "role" : "arn:aws:iam::185796529805:role/service-role/AWSGluePowerUser-1",
+  "executionProperty" : {
+    "maxConcurrentRuns" : 1
+  },
+  "command" : {
+    "name" : "pythonshell",
+    "scriptLocation" : "s3://aws-glue-assets-185796529805-ap-southeast-2/scripts/sns-test.py",
+    "pythonVersion" : "3.9"
+  },
+  "defaultArguments" : {
+    "--enable-job-insights" : "false",
+    "--job-language" : "python",
+    "--TempDir" : "s3://aws-glue-assets-185796529805-ap-southeast-2/temporary/",
+    "--enable-observability-metrics" : "false",
+    "--enable-glue-datacatalog" : "",
+    "library-set" : "analytics"
+  },
+  "maxRetries" : 0,
+  "allocatedCapacity" : 0,
+  "timeout" : 2880,
+  "maxCapacity" : 1.0,
+  "glueVersion" : "3.0",
+  "executionClass" : "STANDARD",
+  "sourceControlDetails" : {
+    "provider" : "GITHUB",
+    "repository" : "DE-train-accidents",
+    "branch" : "feature/medallion_architecture",
+    "folder" : "feature/testing"
+  }
+}
