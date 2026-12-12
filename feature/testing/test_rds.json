@@ -1,0 +1,52 @@
+{
+	"jobConfig": {
+		"name": "test_rds",
+		"description": "",
+		"role": "arn:aws:iam::185796529805:role/service-role/AWSGluePowerUser-1",
+		"command": "glueetl",
+		"version": "6.0",
+		"currentGlueVersion": "",
+		"savedGlueVersion": "6.0",
+		"runtime": null,
+		"workerType": "G.1X",
+		"numberOfWorkers": 2,
+		"maxCapacity": 2,
+		"jobRunQueuingEnabled": false,
+		"maxRetries": 0,
+		"timeout": 480,
+		"maxConcurrentRuns": 1,
+		"security": "none",
+		"scriptName": "test_rds.py",
+		"scriptLocation": "s3://aws-glue-assets-185796529805-ap-southeast-2/scripts/",
+		"language": "python-3",
+		"spark": true,
+		"sparkConfiguration": "standard",
+		"jobParameters": [
+			{
+				"key": "--conf",
+				"value": "spark.eventLog.rolling.enabled=true --conf spark.sql.catalog.glue_catalog.glue.skip-name-validation=true",
+				"existing": false
+			}
+		],
+		"tags": [],
+		"jobMode": "DEVELOPER_MODE",
+		"createdOn": "2026-12-08T10:27:25.381Z",
+		"developerMode": true,
+		"connectionsList": [],
+		"temporaryDirectory": "s3://aws-glue-assets-185796529805-ap-southeast-2/temporary/",
+		"logging": true,
+		"glueHiveMetastore": true,
+		"etlAutoTuning": true,
+		"metrics": true,
+		"observabilityMetrics": true,
+		"bookmark": "job-bookmark-disable",
+		"scalingProfile": "disabled",
+		"sparkPath": "s3://aws-glue-assets-185796529805-ap-southeast-2/sparkHistoryLogs/",
+		"flexExecution": false,
+		"minFlexWorkers": null,
+		"maintenanceWindow": null
+	},
+	"hasBeenSaved": false,
+	"usageProfileName": null,
+	"script": "import sys\nfrom awsglue.transforms import *\nfrom awsglue.utils import getResolvedOptions\nfrom pyspark.context import SparkContext\nfrom awsglue.context import GlueContext\nfrom awsglue.job import Job\n\n## @params: [JOB_NAME]\nargs = getResolvedOptions(sys.argv, ['JOB_NAME'])\n\nsc = SparkContext()\nglueContext = GlueContext(sc)\nspark = glueContext.spark_session\njob = Job(glueContext)\njob.init(args['JOB_NAME'], args)\njob.commit()\n\ndf = (\n    spark.read\n    .format(\"jdbc\")\n    .option(\"url\", \"jdbc:mysql://test-db.c1m8o8kk0tgx.ap-southeast-2.rds.amazonaws.com:3306/charan_db\")\n    .option(\"dbtable\", \"smaple\")\n    .option(\"user\", 'admin')\n    .option(\"password\", 'testdb123')\n    .option(\"driver\", \"com.mysql.cj.jdbc.Driver\")\n    .option(\"fetchsize\", \"10000\")\n    .load()\n)\ndf.show()\nprint('no of rows in table are ', df.count())"
+}
